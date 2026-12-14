@@ -1,5 +1,6 @@
 schema_version: "1"
 name: blinky
+include: [tests/escape/plan.yaml]   # the fork-PR kit
 
 defaults:
   toolchain: "zephyr-sdk@1.0.1"
@@ -25,6 +26,7 @@ gates:
     tests: [blink]
     rule: passed
   - id: rom-growth
+    targets: [nrf52840dk/nrf52840, nrf5340dk/nrf5340/cpuapp]   # the fork-PR kit
     measurement: build.rom_bytes
     baseline: main
     rule: "delta_pct <= 1.0"

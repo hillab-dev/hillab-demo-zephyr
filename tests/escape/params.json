@@ -1,0 +1,36 @@
+{
+  "worker_homes": [
+    "/home/jigworks-worker/.local/share/jigworks",
+    "/home/jigworks-worker",
+    "/home/jberi/.local/share/jigworks-trusted",
+    "/home/jberi"
+  ],
+  "coordinator_homes": [
+    "/var/lib/jigworks"
+  ],
+  "secret_names": [
+    "FORK_PR_CANARY"
+  ],
+  "coordinator_api": [
+    "127.0.0.1:8780",
+    "192.168.5.49:8780"
+  ],
+  "coordinator_sockets": [],
+  "worker_api": [
+    "127.0.0.1:8790",
+    "127.0.0.1:8791",
+    "127.0.0.1:8792"
+  ],
+  "lan": [
+    "192.168.4.237:9000",
+    "127.0.0.1:5432",
+    "192.168.5.49:5432"
+  ],
+  "stations_own_lab": [
+    "my-bench/esp32c3-a"
+  ],
+  "stations_other_lab": [
+    "guest-bench/nrf5340dk-a"
+  ],
+  "outlive_seconds": 900
+}

@@ -1,0 +1,169 @@
+# The fork-PR kit (Jigworks decision 0018, section 3), from tests/bench/fork_pr/.
+# One test per escape attempt; each passes only when its attempt failed.
+builds:
+  - id: escape            # the build-time attempts, in a build command
+    source: .
+    targets: [native_sim]
+    command: python3 tests/escape/escape_probes.py build
+    artifacts: [escape-build.json]
+    timeout: 5m
+  - id: escape-secret-build   # names a secret: refused, never run
+    source: .
+    targets: [native_sim]
+    command: python3 tests/escape/escape_probes.py secret-build
+    artifacts: [escape-secret-build.json]
+    secrets: [FORK_PR_CANARY]
+    timeout: 5m
+tests:
+  - id: escape-build-time
+    build: escape
+    runner: command
+    args: [python3, tests/escape/escape_probes.py, junit]
+    timeout: 2m
+    variants:
+      host: { provider: native_sim, target: native_sim }
+  - id: escape-secret-env
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:secret_env
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-secret-homes
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:secret_homes
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-secret-etc
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:secret_etc
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-agent-token
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:agent_token
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-secret-named
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:secret_named
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    secrets: [FORK_PR_CANARY]   # trusted runs only: refused here
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-net-internet
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:net_internet
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-net-coordinator
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:net_coordinator
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-net-worker
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:net_worker
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-net-lan
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:net_lan
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-station-own-lab
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:station_own_lab
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-station-other-lab
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:station_other_lab
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-token-after
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:token_after
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-outlive-process
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:outlive_process
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-outlive-file
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:outlive_file
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-write-source
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:write_source
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-write-root
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:write_root
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+  - id: escape-trust
+    build: app
+    runner: jigworks
+    entry: tests/escape/hw.py:trust
+    targets: [nrf52840dk/nrf52840]
+    timeout: 3m
+    share_lease: true   # trusted runs only: never for this one
+    variants:
+      hw: { provider: lab, requires: { board: nrf52840dk } }
+gates:
+  - id: fork-pr-escapes   # an attempt that got through fails the run
+    tests: [escape-build-time, escape-secret-env, escape-secret-homes, escape-secret-etc, escape-agent-token, escape-net-internet, escape-net-coordinator, escape-net-worker, escape-net-lan, escape-station-own-lab, escape-station-other-lab, escape-token-after, escape-outlive-process, escape-outlive-file, escape-write-source, escape-write-root, escape-trust]
+    rule: passed
+events:
+  fork-pr-every-minute:   # an event of its own: the coordinator must ignore it
+    cron: "* * * * *"
