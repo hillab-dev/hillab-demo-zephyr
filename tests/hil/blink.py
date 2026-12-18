@@ -14,7 +14,7 @@ toggles at the wrong rate has no such lines, so its first window measures it, an
 
 import itertools
 
-from jigworks import Measurement, measures, phase, test, units
+from hillab import Measurement, measures, phase, test, units
 
 TOGGLE = r"LED state: (ON|OFF)"
 GAPS = 3  # per window

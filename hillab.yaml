@@ -13,7 +13,7 @@ builds:
 tests:
   - id: blink
     build: app
-    runner: jigworks
+    runner: hillab
     entry: tests/hil/blink.py:test
     variants:
       hw:
